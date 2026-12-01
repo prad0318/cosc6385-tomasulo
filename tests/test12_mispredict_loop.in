@@ -1,0 +1,14 @@
+# test 12: branch prediction. a 4 iteration loop that adds Mem[0..12] into F4.
+# 1st Bne: BTB miss, predicted not taken, but taken -> the Sd and Addi R9 after the
+#          loop issue on the wrong path and must be squashed (no write to Mem[40] or R9 yet)
+# 2nd, 3rd Bne: predicted taken, correct
+# 4th Bne: predicted taken, falls through -> the wrong path loop body is squashed
+Issue width = 2
+R1=0, R3=16
+Mem[0]=1.0, Mem[4]=2.0, Mem[8]=3.0, Mem[12]=4.0
+Ld F2, 0(R1)
+Add.d F4, F4, F2
+Addi R1, R1, 4
+Bne R1, R3, -4
+Sd F4, 40(R0)
+Addi R9, R9, 1

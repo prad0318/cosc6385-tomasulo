@@ -1,0 +1,45 @@
+Input file: ../tests/test9_handout_sample.in   Issue width: 3   CDBs: 1
+
+                              ISSUE          EXE            MEM            WB             COMMIT         
+Ld F2 0(R1)                   [1]            [2, 2]         [3, 6]         [7]            [8]
+Add.d F4 F4 F2                [1]            [8, 10]        []             [12]           [13]
+Sub.d F5 F5 F2                [1]            [9, 11]        []             [13]           [14]
+Addi R1 R1 -4                 [2]            [3, 3]         []             [4]            [14]
+Bne R1 R0 -5                  [2]            [5, 5]         []             []             []
+Ld F2 0(R1)                   [7]            [8, 8]         [9, 12]        [14]           [15]
+Add.d F4 F4 F2                [7]            [15, 17]       []             [19]           [20]
+Sub.d F5 F5 F2                [9]            [16, 18]       []             [20]           [21]
+Addi R1 R1 -4                 [9]            [10, 10]       []             [11]           [21]
+Bne R1 R0 -5                  [9]            [12, 12]       []             []             []
+Ld F2 0(R1)                   [10]           [12, 12]       [13, 16]       [17]           [21]
+Add.d F4 F4 F2                [10]           [20, 22]       []             [23]           [24]
+Sub.d F5 F5 F2                [16]           [21, 23]       []             [24]           [25]
+Addi R1 R1 -4                 [16]           [17, 17]       []             [18]           [25]
+Bne R1 R0 -5                  [16]           [19, 19]       []             []             []
+Mult.d F6 F4 F4               [21]           [24, 43]       []             [44]           [45]
+Sd F4 40(R0)                  [21]           [22, 22]       [46, 49]       []             [46]
+Sd F6 44(R0)                  [21]           [23, 23]       [50, 53]       []             [50]
+
+SQUASHED (wrong path): issued in cycle, squashed in cycle
+  Mult.d F6 F4 F4             issue 2     squashed 5
+  Sd F4 40(R0)                issue 3     squashed 5
+  Sd F6 44(R0)                issue 3     squashed 5
+  Ld F2 0(R1)                 issue 17    squashed 19
+  Add.d F4 F4 F2              issue 17    squashed 19
+
+Branches: 3   Mispredicted: 2
+Total cycles: 54
+
+REGISTER VALUES
+        R0      R1      R2      R3      R4      R5      R6      R7      
+value:  0       0       20      0       0       0       0       0       
+        F0      F1      F2      F3      F4      F5      F6      F7      
+value:  0       0       1.0     0       6.4     -6.4    40.960000000000010       
+
+NON-ZERO MEMORY VALUES
+Addresses     Values
+4             1.0
+8             2.0
+12            3.4
+40            6.4
+44            40.96000000000001

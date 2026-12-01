@@ -1,0 +1,21 @@
+# test 6: handout style input. lower case, commas, beq not taken and beq taken (offset 1 = skip one instruction)
+                # of rs         Cycles in EX    Cycles in Mem   # of FUs
+Integer adder   2               1                               1
+FP adder        2               3                               1
+FP multiplier   2               10                              1
+Load/store unit 3               1               4               1
+
+ROB entries = 16
+Issue width = 2
+R1=4, R2=8, R3=5, F2=1.5, F3=2.5
+Mem[8]=4.0, Mem[12]=6.0
+
+ld f4, 4(r1)
+add.d f6, f4, f2
+beq r2, r3, 1
+addi r3, r3, 3
+beq r2, r3, 1
+addi r5, r0, 77
+mult.d f8, f6, f3
+sd f8, 8(r1)
+sub r6, r2, r3

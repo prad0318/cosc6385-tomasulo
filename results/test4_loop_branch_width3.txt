@@ -1,0 +1,42 @@
+Input file: ../tests/test4_loop_branch.in   Issue width: 3   CDBs: 1
+
+                              ISSUE          EXE            MEM            WB             COMMIT         
+Ld F2 0(R1)                   [1]            [2, 2]         [3, 7]         [8]            [9]
+Mult.d F4 F2 F20              [1]            [9, 23]        []             [24]           [25]
+Ld F6 0(R2)                   [1]            [3, 3]         [8, 12]        [14]           [25]
+Add.d F6 F4 F6                [2]            [25, 28]       []             [29]           [30]
+Sd F6 0(R2)                   [2]            [4, 4]         [31, 35]       []             [31]
+Addi R1 R1 -4                 [2]            [3, 3]         []             [4]            [32]
+Addi R2 R2 -4                 [3]            [4, 4]         []             [5]            [32]
+Bne R1 R0 -12                 [3]            [5, 5]         []             []             []
+Addi R1 R1 -4                 [7]            [8, 8]         []             [9]            [32]
+Addi R2 R2 -4                 [7]            [9, 9]         []             [10]           [33]
+Bne R1 R0 -12                 [7]            [10, 10]       []             []             []
+Addi R1 R1 -4                 [8]            [11, 11]       []             [12]           [33]
+Addi R2 R2 -4                 [8]            [12, 12]       []             [13]           [33]
+Bne R1 R0 -12                 [10]           [13, 13]       []             []             []
+Add.d F20 F2 F2               [15]           [16, 19]       []             [20]           [34]
+
+SQUASHED (wrong path): issued in cycle, squashed in cycle
+  Add.d F20 F2 F2             issue 3     squashed 5
+  Addi R1 R1 -4               issue 11    squashed 13
+  Addi R2 R2 -4               issue 12    squashed 13
+  Bne R1 R0 -12               issue 13    squashed 13
+
+Branches: 4   Mispredicted: 2
+Total cycles: 36
+
+REGISTER VALUES
+        R0      R1      R2      R3      R4      R5      R6      R7      
+value:  0       0       20      0       0       0       0       0       
+        F0      F1      F2      F3      F4      F5      F6      F7      F20     
+value:  0       0       1.0     0       3.0     0       7.0     0       2.0     
+
+NON-ZERO MEMORY VALUES
+Addresses     Values
+4             3.0
+8             2.0
+12            1.0
+24            6.0
+28            5.0
+32            7.0

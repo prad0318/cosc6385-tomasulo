@@ -1,0 +1,42 @@
+Input file: ../tests/test13_beq_wrong_path.in   Issue width: 3   CDBs: 1
+
+                              ISSUE          EXE            MEM            WB             COMMIT         
+Beq R1 R2 3                   [1]            [2, 3]         []             []             []
+Mult.d F3 F1 F2               [5]            [6, 11]        []             [12]           [13]
+Beq R1 R3 1                   [5]            [6, 7]         []             []             []
+Addi R4 R0 4                  [5]            [7, 8]         []             [9]            [13]
+Addi R5 R5 1                  [6]            [8, 9]         []             [10]           [13]
+Sub R6 R5 R1                  [6]            [11, 12]       []             [13]           [14]
+Bne R6 R0 -3                  [8]            [14, 15]       []             []             []
+Addi R5 R5 1                  [17]           [18, 19]       []             [20]           [21]
+Sub R6 R5 R1                  [17]           [21, 22]       []             [23]           [24]
+Bne R6 R0 -3                  [17]           [24, 25]       []             []             []
+Add.d F5 F3 F1                [27]           [28, 30]       []             [31]           [32]
+Sd F5 24(R0)                  [27]           [28, 28]       [33, 35]       []             [33]
+
+SQUASHED (wrong path): issued in cycle, squashed in cycle
+  Addi R9 R0 99               issue 1     squashed 3
+  Add.d F9 F1 F2              issue 1     squashed 3
+  Sd F1 20(R0)                issue 2     squashed 3
+  Mult.d F3 F1 F2             issue 2     squashed 3
+  Beq R1 R3 1                 issue 2     squashed 3
+  Addi R4 R0 4                issue 3     squashed 3
+  Add.d F5 F3 F1              issue 8     squashed 15
+  Sd F5 24(R0)                issue 8     squashed 15
+  Addi R5 R5 1                issue 18    squashed 25
+  Sub R6 R5 R1                issue 22    squashed 25
+  Bne R6 R0 -3                issue 23    squashed 25
+  Addi R5 R5 1                issue 25    squashed 25
+
+Branches: 6   Mispredicted: 3
+Total cycles: 36
+
+REGISTER VALUES
+        R0      R1      R2      R3      R4      R5      R6      R7      
+value:  0       5       5       7       4       5       0       0       
+        F0      F1      F2      F3      F4      F5      F6      F7      
+value:  0       1.5     2.0     3.0     0       4.5     0       0       
+
+NON-ZERO MEMORY VALUES
+Addresses     Values
+24            4.5

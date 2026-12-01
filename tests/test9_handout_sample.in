@@ -1,0 +1,21 @@
+# test 9: same hardware table, ROB size and init line as the handout sample input.
+# the branch offset is in words like the handout ISA (PC + 4 + offset<<2): -5 = back to the Ld
+                         # of rs       Cycles in EX      Cycles in Mem         # of FUs
+           Integer adder            2              1                                       1
+           FP adder                 3              3                                       1
+           FP multiplier            2              20                                      1
+           Load/store unit          3              1                      4                1
+
+ROB entries = 128
+Issue width = 2
+R1=12, R2=20, F2=30.1
+Mem[4]=1, Mem[8]=2, Mem[12]=3.4
+
+             Ld F2, 0(R1)
+             Add.d F4, F4, F2
+             Sub.d F5, F5, F2
+             Addi R1, R1, -4
+             Bne R1, R0, -5
+             Mult.d F6, F4, F4
+             Sd F4, 40(R0)
+             Sd F6, 44(R0)
